@@ -18,17 +18,28 @@ export const seedDatabase = async () => {
   try {
     console.log('[Seed] Verifying MongoDB database collections...');
 
-    // 1. Check or Seed User
-    let demoUser = await User.findOne({ email: 'demo@soc.io' });
+    // 1. Check or Seed Admin User
+    let demoUser = await User.findOne({ email: 'admin@gmail.com' });
     if (!demoUser) {
-      console.log('[Seed] Creating initial operator account (demo@soc.io)...');
-      demoUser = await User.create({
-        name: 'Alex Vance (Lead Analyst)',
-        email: 'demo@soc.io',
-        password: 'demo123',
-        role: 'admin',
-      });
-      console.log(`[Seed] Demo operator created: ${demoUser.email} (ID: ${demoUser._id})`);
+      const legacyDemo = await User.findOne({ email: 'demo@soc.io' });
+      if (legacyDemo) {
+        console.log('[Seed] Updating legacy admin account (demo@soc.io -> admin@gmail.com)...');
+        legacyDemo.email = 'admin@gmail.com';
+        legacyDemo.password = '123456';
+        legacyDemo.role = 'admin';
+        legacyDemo.status = 'approved';
+        demoUser = await legacyDemo.save();
+      } else {
+        console.log('[Seed] Creating initial admin account (admin@gmail.com)...');
+        demoUser = await User.create({
+          name: 'Alex Vance (Lead Analyst)',
+          email: 'admin@gmail.com',
+          password: '123456',
+          role: 'admin',
+          status: 'approved',
+        });
+        console.log(`[Seed] Admin account created: ${demoUser.email} (ID: ${demoUser._id})`);
+      }
     }
 
     // 2. Check or Seed Logs

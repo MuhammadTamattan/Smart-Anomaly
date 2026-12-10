@@ -176,12 +176,13 @@ export const seedSathyaDemoLogs = async () => {
     // 1. Get all registered users or fallback to demoUser
     let users = await User.find({});
     if (users.length === 0) {
-      console.log('[Seed Demo] Creating default operator user (demo@soc.io)...');
+      console.log('[Seed Demo] Creating default admin user (admin@gmail.com)...');
       const defaultUser = await User.create({
         name: 'Alex Vance (Lead Analyst)',
-        email: 'demo@soc.io',
-        password: 'demo123',
+        email: 'admin@gmail.com',
+        password: '123456',
         role: 'admin',
+        status: 'approved',
       });
       users = [defaultUser];
     }

@@ -29,7 +29,7 @@ async function testActions() {
     path: '/api/auth/login',
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-  }, { email: 'demo@soc.io', password: 'demo123' });
+  }, { email: 'admin@gmail.com', password: '123456' });
 
   console.log('Login status:', loginRes.status);
   const token = loginRes.data?.token;
@@ -53,7 +53,7 @@ async function testActions() {
   }, {
     name: 'Alex Vance',
     username: 'alexvance',
-    email: 'demo@soc.io',
+    email: 'admin@gmail.com',
     phone: '+1 (555) 987-6543',
   });
   console.log('Edit profile response:', editRes.status, editRes.data || editRes.raw);

@@ -21,12 +21,12 @@ export const protect = async (req, res, next) => {
 
   try {
     if (token === 'demo-token-soc-2026') {
-      let demoUser = await User.findOne({ email: 'demo@soc.io' });
+      let demoUser = await User.findOne({ email: 'admin@gmail.com' });
       if (!demoUser) {
         demoUser = await User.create({
           name: 'Alex Vance (Lead Analyst)',
-          email: 'demo@soc.io',
-          password: 'demo123',
+          email: 'admin@gmail.com',
+          password: '123456',
           role: 'admin',
           status: 'approved',
         });

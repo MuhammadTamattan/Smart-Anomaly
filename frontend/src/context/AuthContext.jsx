@@ -6,7 +6,7 @@ const AuthContext = createContext(null);
 const DEMO_OPERATOR = {
   _id: '6ab0f8ed5759298d12e665e6',
   name: 'Alex Vance (Lead Analyst)',
-  email: 'demo@soc.io',
+  email: 'admin@gmail.com',
   role: 'admin',
   roleTitle: 'Security Analyst / SOC Lead',
   department: 'Computer Science & Engineering',
@@ -49,7 +49,7 @@ export const AuthProvider = ({ children }) => {
       return res.data;
     } catch (err) {
       // If backend is offline (no network response) and using demo credentials:
-      if (!err.response && (email === 'demo@soc.io' || password === 'demo123')) {
+      if (!err.response && (email === 'admin@gmail.com' && password === '123456')) {
         localStorage.setItem('token', 'demo-token-soc-2026');
         setUser(DEMO_OPERATOR);
         return DEMO_OPERATOR;
@@ -61,7 +61,7 @@ export const AuthProvider = ({ children }) => {
   const loginDemo = async () => {
     sessionStorage.removeItem('soc_logged_out');
     try {
-      const res = await api.post('/auth/login', { email: 'demo@soc.io', password: 'demo123' });
+      const res = await api.post('/auth/login', { email: 'admin@gmail.com', password: '123456' });
       localStorage.setItem('token', res.data.token);
       setUser(res.data);
       return res.data;
