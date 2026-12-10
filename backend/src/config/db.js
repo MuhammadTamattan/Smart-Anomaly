@@ -2,7 +2,8 @@ import mongoose from 'mongoose';
 
 const connectDB = async () => {
   try {
-    const mongoUri = process.env.MONGODB_URI;
+    const rawMongoUri = process.env.MONGODB_URI;
+    const mongoUri = rawMongoUri ? rawMongoUri.trim().replace(/^["']|["']$/g, '') : '';
 
     if (!mongoUri && (process.env.NODE_ENV === 'production' || process.env.RENDER)) {
       console.error('================================================================');
@@ -16,7 +17,8 @@ const connectDB = async () => {
     const uriToConnect = mongoUri || 'mongodb://127.0.0.1:27017/anomaly_detection';
     console.log(`[MongoDB] Connecting to database...`);
     const conn = await mongoose.connect(uriToConnect);
-    console.log(`[MongoDB] Successfully Connected to ${conn.connection.host}:${conn.connection.port}/${conn.connection.name}`);
+    const hostPort = conn.connection.port ? `${conn.connection.host}:${conn.connection.port}` : conn.connection.host;
+    console.log(`[MongoDB] Successfully Connected to ${hostPort}/${conn.connection.name}`);
 
     // Ensure all existing legacy users (including existing Main Admin) are preserved as 'approved'
     try {
