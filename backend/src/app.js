@@ -29,6 +29,8 @@ app.use('/api/reports', reportsRoutes);
 app.use('/api/website-scanner', websiteScannerRoutes);
 app.use('/api/ai-assistant', aiAssistantRoutes);
 app.use('/api/incidents', incidentRoutes);
+app.get('/', (req, res) => res.json({ status: 'ok', message: 'Smart Anomaly Detection API is running' }));
+app.get('/health', (req, res) => res.json({ status: 'ok', message: 'API is running' }));
 app.get('/api', (req, res) => res.json({ message: 'API is running' }));
 
 app.use(errorHandler);
