@@ -2,16 +2,20 @@ import mongoose from 'mongoose';
 
 const connectDB = async () => {
   try {
-    const rawMongoUri = process.env.MONGODB_URI;
+    const rawMongoUri = process.env.MONGODB_URI || process.env.MONGO_URI;
     const mongoUri = rawMongoUri ? rawMongoUri.trim().replace(/^["']|["']$/g, '') : '';
+    const isCloud = process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER);
 
-    if (!mongoUri && (process.env.NODE_ENV === 'production' || process.env.RENDER)) {
+    console.log(`[MongoDB] Environment: ${process.env.NODE_ENV || 'development'} | MONGODB_URI set: ${Boolean(mongoUri)}`);
+
+    if (!mongoUri && isCloud) {
       console.error('================================================================');
       console.error('[MongoDB Error] MONGODB_URI environment variable is missing!');
       console.error('On Render / cloud hosting, localhost MongoDB is not available.');
       console.error('Please configure MONGODB_URI in Render Dashboard -> Environment.');
       console.error('Example: mongodb+srv://<username>:<password>@cluster0.xxx.mongodb.net/anomaly_detection');
       console.error('================================================================');
+      process.exit(1);
     }
 
     const uriToConnect = mongoUri || 'mongodb://127.0.0.1:27017/anomaly_detection';
