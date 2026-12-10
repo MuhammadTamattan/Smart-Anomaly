@@ -99,7 +99,7 @@ describe('ML Analysis', () => {
     });
 
     it('should return 403 when analyzing another user log', async () => {
-      const otherUser = await createTestUser({ email: 'other@test.com', name: 'Other' });
+      const otherUser = await createTestUser({ email: 'other@test.com', name: 'Other', role: 'user' });
       const otherToken = generateToken(otherUser._id);
 
       const res = await request(app)
@@ -132,7 +132,7 @@ describe('ML Analysis', () => {
     });
 
     it('should return 403 for another user log', async () => {
-      const otherUser = await createTestUser({ email: 'other2@test.com', name: 'Other2' });
+      const otherUser = await createTestUser({ email: 'other2@test.com', name: 'Other2', role: 'user' });
       const otherToken = generateToken(otherUser._id);
 
       const res = await request(app)

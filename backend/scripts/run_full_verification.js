@@ -11,7 +11,7 @@ async function runVerification() {
   console.log('COMPREHENSIVE WEBSITE SCANNER VERIFICATION SUITE');
   console.log('====================================================\n');
 
-  await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/anomaly_detection');
+  await mongoose.connect(process.env.MONGODB_URI || process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/anomaly_detection');
 
   let user = await User.findOne();
   if (!user) {

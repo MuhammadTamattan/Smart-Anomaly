@@ -114,7 +114,7 @@ describe('Logs', () => {
 
       const logId = uploadRes.body.log._id;
 
-      const otherUser = await createTestUser({ email: 'other@test.com', name: 'Other' });
+      const otherUser = await createTestUser({ email: 'other@test.com', name: 'Other', role: 'user' });
       const otherToken = generateToken(otherUser._id);
 
       const res = await request(app)

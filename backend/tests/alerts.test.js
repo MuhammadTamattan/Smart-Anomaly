@@ -35,7 +35,7 @@ let user, token, testLog;
 
 beforeEach(async () => {
   await clearDatabase();
-  user = await createTestUser({ email: 'alertuser@test.com' });
+  user = await createTestUser({ email: 'alertuser@test.com', role: 'user' });
   token = generateToken(user._id);
 
   testLog = await Log.create({
@@ -80,7 +80,7 @@ describe('Alerts', () => {
     });
 
     it('should not show other user alerts', async () => {
-      const otherUser = await createTestUser({ email: 'other@test.com', name: 'Other' });
+      const otherUser = await createTestUser({ email: 'other@test.com', name: 'Other', role: 'user' });
 
       await Alert.create({
         title: 'Other Alert',
@@ -139,7 +139,7 @@ describe('Alerts', () => {
     });
 
     it('should not allow modifying another user alert', async () => {
-      const otherUser = await createTestUser({ email: 'other2@test.com', name: 'Other2' });
+      const otherUser = await createTestUser({ email: 'other2@test.com', name: 'Other2', role: 'user' });
 
       const alert = await Alert.create({
         title: 'Other Alert',
@@ -178,7 +178,7 @@ describe('Alerts', () => {
     });
 
     it('should not allow deleting another user alert', async () => {
-      const otherUser = await createTestUser({ email: 'other3@test.com', name: 'Other3' });
+      const otherUser = await createTestUser({ email: 'other3@test.com', name: 'Other3', role: 'user' });
 
       const alert = await Alert.create({
         title: 'Other Alert',
